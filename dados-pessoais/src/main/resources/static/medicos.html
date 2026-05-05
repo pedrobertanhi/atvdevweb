@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Médicos</title>
+    <style>
+        /* *** CÓDIGO CSS OMITIDOS *** */
+    </style>
+</head>
+
+<body>
+    <h1>TADS DSW - Prova 1</h1>
+    <h2>Cadastro de Médicos</h2>
+    <form id="medicoForm">
+        <div>
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" />
+        </div>
+        <div>
+            <label for="crm">CRM:</label>
+            <input type="text" id="crm" name="crm" placeholder="00000-SP" />
+        </div>
+        <div>
+            <label for="especialidade">Especialidade:</label>
+            <input type="text" id="especialidade" name="especialidade" />
+        </div>
+        <button type="submit">Incluir</button>
+    </form>
+    <script>
+        async function incluir(evt) {
+            evt.preventDefault();
+            const formEl = evt.target; // equivale a
+            document.getElementById('medicoForm')
+            const dados = {
+                nome: formEl.nome.value,
+                crm: formEl.crm.value,
+                especialidade: formEl.especialidade.value
+            };
+            try {
+                const httpResp = await fetch('/api/medicos', { // *** QUESTÃO 6
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify(dados)
+                });
+                if (!httpResp.ok) {
+                    alert('Erro ao cadastrar médico. Status: ' + httpResp.status);
+                    return;
+                }
+                alert('Médico cadastrado com sucesso. Status: ' +
+                    httpResp.status);
+                formEl.reset();
+            } catch (err) {
+                alert("Não foi possível conectar ao servidor.");
+            }
+        }
+        // Evento para o submit do formulário de cadastro
+        document.getElementById('medicoForm').addEventListener('submit',
+            async (evt) => {
+                await incluir(evt);
+            });
+    </script>
+</body>
+
+</html>
